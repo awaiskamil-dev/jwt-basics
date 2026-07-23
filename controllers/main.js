@@ -1,4 +1,4 @@
-const CustomAPIError = require('../errors/custom-error');
+const {BadRequestError} = require('../errors');
 const jwt = require('jsonwebtoken');
 require('dotenv').config();
 
@@ -6,7 +6,7 @@ const login = async (req, res) => {
   const {username, password} = req.body;
 
   if(!username || !password){
-    throw new CustomAPIError('Please provide both username and password', 400);
+    throw new BadRequestError('Please provide both username and password');
   }
 
   const id = new Date().getDate;
